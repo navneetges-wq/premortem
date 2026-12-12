@@ -58,7 +58,7 @@
     el.className = "flat";
     el.innerHTML = `
       <canvas class="flat-line"></canvas>
-      <div class="flat-top">
+      <div class="flat-top${idea.length > 110 ? " xlong" : idea.length > 55 ? " long" : ""}">
         <span class="flat-label">What could happen</span>
         <h2>“${esc(idea)}”</h2>
         ${f.median !== null ? `<p>Ideas like this that shut down lasted a median of <b>${f.median} ${f.median === 1 ? "year" : "years"}</b> <span>(${f.lifeCount} closed companies with known dates)</span></p>` : ""}

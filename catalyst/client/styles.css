@@ -618,6 +618,12 @@ body.night-mode .remaining { flex: none; background: none; border: 0; padding: 0
 .flat-label { font: 500 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--red); }
 .flat-top h2 { font-size: clamp(30px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; margin: 14px 0 12px; }
 .flat-top p { margin: 0; color: var(--muted); font-size: 16px; }
+/* long ideas: smaller headline so it never runs into the heartbeat line */
+.flat-top.long h2 { font-size: clamp(24px, 3vw, 38px); line-height: 1.12; }
+.flat-top.xlong h2 { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.18; }
+/* the ending takes the stage on its own: the idea and its note step aside */
+.flat-top { transition: opacity 0.5s, transform 0.6s; }
+.flat.alive .flat-top { opacity: 0; transform: translate(-50%, -12px); }
 .flat-top p b { color: var(--ink); }
 .flat-top p span { color: var(--faint); font: 500 12px var(--mono); }
 .flat-cause { position: absolute; left: 50%; top: calc(50% + 46px); transform: translateX(-50%); width: min(760px, calc(100% - 40px)); text-align: center; }
