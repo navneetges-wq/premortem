@@ -16,6 +16,9 @@ catalyst/functions/*/research.js
 catalyst/functions/*/nightly.js
 catalyst/functions/*/snapshot.json
 catalyst/functions/*/github.js
+catalyst/functions/*/mcp.js
+catalyst/functions/*/normalize.js
+catalyst/catalyst-debug.log
 # video build leftovers
 promo/encode
 promo/frames*/
