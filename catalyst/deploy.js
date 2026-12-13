@@ -26,6 +26,8 @@ for (const fn of ["api", "researcher"]) {
   const config = JSON.parse(fs.readFileSync(configFile, "utf8"));
   config.deployment.env_variables = { GEMINI_API_KEY: keys.GEMINI_API_KEY, TAVILY_API_KEY: keys.TAVILY_API_KEY, ADMIN_KEY: keys.ADMIN_KEY };
   if (keys.GITHUB_TOKEN) config.deployment.env_variables.GITHUB_TOKEN = keys.GITHUB_TOKEN; // storage (data branch); without it research pauses
+  if (keys.MCP_TOKEN) config.deployment.env_variables.MCP_TOKEN = keys.MCP_TOKEN;                 // optional secret path for the MCP connector
+  if (keys.MCP_ALLOW_RESEARCH) config.deployment.env_variables.MCP_ALLOW_RESEARCH = keys.MCP_ALLOW_RESEARCH; // "1" lets MCP clients start research
   fs.writeFileSync(configFile, JSON.stringify(config, null, "\t"));
 
   console.log(`Installing add-ons for ${fn}…`);

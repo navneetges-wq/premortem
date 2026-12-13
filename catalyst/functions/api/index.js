@@ -82,6 +82,28 @@ const readBody = (req) =>
     });
   });
 
+
+// ---------- MCP connector: lets Claude (and other MCP clients) read Premortem's research as tools (see shared/mcp.js) ----------
+const { createMcp, liveApi } = require("./mcp.js");
+const nicheList = require("./niches.js");
+let mcpServer = null;
+async function mcpHttp(req, res, url) {
+  const token = process.env.MCP_TOKEN || "";                 // optional secret path: /mcp/<token>
+  const route = token ? "/mcp/" + token : "/mcp";
+  const cors = { "Access-Control-Allow-Origin": "*" };
+  if (url.pathname.replace(/\/+$/, "") !== route) { res.writeHead(404, cors); return res.end(); }
+  if (req.method !== "POST") { res.writeHead(405, { Allow: "POST", ...cors }); return res.end(); }
+  if (!mcpServer) {
+    const base = process.env.PREMORTEM_BASE || `https://${req.headers.host}/server/api`;
+    mcpServer = createMcp(liveApi(base, nicheList), { allowResearch: process.env.MCP_ALLOW_RESEARCH === "1" }); // research tools stay off unless you turn them on
+  }
+  const body = await readBody(req);
+  const msgs = Array.isArray(body) ? body : [body];
+  const outs = (await Promise.all(msgs.map((m) => mcpServer.handle(m)))).filter(Boolean);
+  if (!outs.length) { res.writeHead(202, cors); return res.end(); }
+  return send(res, 200, Array.isArray(body) ? outs : outs[0]);
+}
+
 module.exports = async (req, res) => {
   try {
     if (req.method === "OPTIONS") {
@@ -90,6 +112,7 @@ module.exports = async (req, res) => {
     }
     await zcAuth.init(req);
     const url = new URL(req.url, "http://x");
+    if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) return mcpHttp(req, res, url);
 
     if (req.method === "POST" && url.pathname === "/search") {
       const body = await readBody(req);
