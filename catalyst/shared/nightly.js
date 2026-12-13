@@ -22,7 +22,7 @@ const SMALL_MODEL = "gemma-4-31b-it"; // small free model for sorting headlines 
 async function prefill(params = {}) {
   if (store.readOnly()) return ["Paused: reading from the snapshot (Catalyst's free monthly Data Store reads are used up)."];
   // A manual run can ask for more types and a lower reserve (e.g. ?count=5&reserve=250); nightly runs use the defaults.
-  const count = Math.min(8, Math.max(1, Number(params.count) || PREFILL_PER_NIGHT));
+  const count = Math.min(10, Math.max(1, Number(params.count) || PREFILL_PER_NIGHT));
   const reserve = Math.max(150, Number(params.reserve) || PREFILL_RESERVE);
   const start = Date.now();
   const done = new Map((await store.allNiches()).map((r) => [r.niche, r.last_run]));
